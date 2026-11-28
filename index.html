@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniGoogle — Little searches. Big discoveries.</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Floating Background Sparkles -->
+  <div id="floating-sparkles-container" aria-hidden="true"></div>
+
+  <!-- Sticky App Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#home" class="header-logo-link" data-nav="home" aria-label="MiniGoogle Home">
+          <span class="header-logo-text">
+            <span class="logo-letter l-m">M</span><span class="logo-letter l-i1">i</span><span class="logo-letter l-n">n</span><span class="logo-letter l-i2">i</span><span class="logo-letter l-G">G</span><span class="logo-letter l-o1">o</span><span class="logo-letter l-o2">o</span><span class="logo-letter l-g">g</span><span class="logo-letter l-l">l</span><span class="logo-letter l-e">e</span>
+          </span>
+        </a>
+
+        <nav class="nav-pills" aria-label="Primary navigation">
+          <button type="button" class="nav-pill-btn active" data-nav="home">🏠 Home</button>
+          <button type="button" class="nav-pill-btn" data-nav="images">🖼️ Images</button>
+          <button type="button" class="nav-pill-btn" data-nav="about">🌸 About</button>
+        </nav>
+      </div>
+
+      <!-- Mini Header Search Bar (Visible on Results, Images, and About views) -->
+      <div id="header-search-wrap" class="header-search-wrap" style="display: none;">
+        <div class="header-search-box">
+          <input
+            type="text"
+            id="header-search-input"
+            class="header-search-input"
+            placeholder="Search anything..."
+            autocomplete="off"
+            aria-label="Search MiniGoogle"
+          >
+          <button type="button" id="header-clear-btn" class="search-btn-icon clear-btn" title="Clear search" aria-label="Clear search">✕</button>
+          <button type="button" id="header-mic-btn" class="search-btn-icon mic-btn" title="Voice search" aria-label="Voice search">🎙️</button>
+          <button type="button" id="header-search-btn" class="search-btn-icon" title="Search" aria-label="Search">🔍</button>
+        </div>
+      </div>
+
+      <!-- Header Action Buttons -->
+      <div class="header-actions">
+        <button type="button" id="sound-toggle-btn" class="action-icon-btn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔔</button>
+        <button type="button" id="history-toggle-btn" class="action-icon-btn" title="Search History" aria-label="Search History">🕒</button>
+        <button type="button" id="theme-toggle-btn" class="action-icon-btn" title="Switch to Lavender Dark Mode" aria-label="Toggle Theme">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Views -->
+  <main>
+    <!-- 1. HOME VIEW -->
+    <section id="home-view" class="view-container active-view">
+      <div class="home-content-wrap">
+        <div class="welcome-badge">✨ Little searches. Big discoveries.</div>
+
+        <h1 class="hero-logo" aria-label="MiniGoogle">
+          <span class="logo-letter l-m">M</span><span class="logo-letter l-i1">i</span><span class="logo-letter l-n">n</span><span class="logo-letter l-i2">i</span><span class="logo-letter l-G">G</span><span class="logo-letter l-o1">o</span><span class="logo-letter l-o2">o</span><span class="logo-letter l-g">g</span><span class="logo-letter l-l">l</span><span class="logo-letter l-e">e</span>
+        </h1>
+
+        <p class="hero-tagline">
+          <span class="sparkle-icon">✦</span>
+          A cozy pastel gateway to live knowledge, art &amp; curious facts
+          <span class="sparkle-icon">✦</span>
+        </p>
+
+        <!-- Main Search Bar + Suggestions Dropdown -->
+        <div class="main-search-wrapper">
+          <div class="main-search-bar">
+            <span class="search-icon-left" aria-hidden="true">🔍</span>
+            <input
+              type="text"
+              id="main-search-input"
+              class="main-search-input"
+              placeholder="Ask anything or press '/' to search..."
+              autocomplete="off"
+              aria-label="Search MiniGoogle"
+            >
+            <div class="search-controls-right">
+              <button type="button" id="main-clear-btn" class="search-btn-icon clear-btn" title="Clear" aria-label="Clear search">✕</button>
+              <button type="button" id="main-mic-btn" class="search-btn-icon mic-btn" title="Voice Search" aria-label="Voice Search">🎙️</button>
+            </div>
+          </div>
+          <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+
+        <!-- Hero Action Buttons -->
+        <div class="hero-buttons">
+          <button type="button" id="btn-main-search" class="btn-primary-search cute-btn">
+            🔍 Search MiniGoogle
+          </button>
+          <button type="button" id="btn-main-lucky" class="btn-lucky cute-btn">
+            ✨ I'm Feeling Lucky
+          </button>
+        </div>
+
+        <!-- Popular Searches -->
+        <div class="popular-searches-section">
+          <div class="popular-header">✨ Popular Discoveries</div>
+          <div class="popular-chips-wrap">
+            <button type="button" class="chip chip-pink" data-query="Cherry blossom">🌸 Cherry Blossoms</button>
+            <button type="button" class="chip chip-lavender" data-query="Milky Way">🌌 Milky Way</button>
+            <button type="button" class="chip chip-blue" data-query="Sea otter">🦦 Sea Otters</button>
+            <button type="button" class="chip chip-peach" data-query="Studio Ghibli">🎬 Studio Ghibli</button>
+            <button type="button" class="chip chip-mint" data-query="Botanical illustration">🌿 Botanical Art</button>
+            <button type="button" class="chip chip-lilac" data-query="Bioluminescence">✨ Bioluminescence</button>
+          </div>
+        </div>
+
+        <!-- Daily Discovery Card -->
+        <article class="daily-card">
+          <div class="daily-card-header">
+            <div class="daily-card-title">
+              <span class="daily-badge">✨ Daily Discovery</span>
+            </div>
+            <button type="button" id="btn-shuffle-fact" class="btn-shuffle cute-btn" title="Shuffle Fun Fact">
+              🎲 Shuffle
+            </button>
+          </div>
+          <h3 id="daily-topic" class="daily-card-topic">Loading discovery...</h3>
+          <p id="daily-text" class="daily-card-text"></p>
+          <div class="daily-card-footer">
+            <span id="daily-tag" class="daily-tag"></span>
+            <button type="button" id="btn-search-daily-topic" class="btn-search-topic cute-btn" data-query="">
+              Explore Topic →
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. RESULTS VIEW -->
+    <section id="results-view" class="view-container">
+      <div class="results-subnav">
+        <div class="results-subnav-inner">
+          <button type="button" class="subnav-tab active" data-tab="all">🔍 All</button>
+          <button type="button" class="subnav-tab" data-tab="images">🖼️ Images</button>
+          <button type="button" class="subnav-tab" data-tab="about">🌸 About</button>
+          <a id="google-external-tab" href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="subnav-tab google-tab-link">
+            Search on Google ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="results-body">
+        <div class="results-main-col">
+          <div id="results-stats-text" class="results-stats"></div>
+          <div id="results-cards-container"></div>
+        </div>
+        <aside id="results-side-col" class="results-side-col"></aside>
+      </div>
+    </section>
+
+    <!-- 3. IMAGES VIEW -->
+    <section id="images-view" class="view-container">
+      <div class="results-subnav">
+        <div class="results-subnav-inner">
+          <button type="button" class="subnav-tab" data-tab="all">🔍 All</button>
+          <button type="button" class="subnav-tab active" data-tab="images">🖼️ Images</button>
+          <button type="button" class="subnav-tab" data-tab="about">🌸 About</button>
+        </div>
+      </div>
+
+      <div class="images-header-actions">
+        <h2 id="images-query-title">Image Discoveries</h2>
+        <a id="btn-google-images-fallback" href="https://images.google.com" target="_blank" rel="noopener noreferrer" class="btn-google-fallback cute-btn">
+          Google Images ↗
+        </a>
+      </div>
+
+      <div id="images-grid" class="pinterest-grid">
+        <div style="grid-column: 1/-1; text-align: center; padding: 50px 20px; background: var(--bg-card); border-radius: var(--radius-lg); border: 1.5px dashed var(--card-border);">
+          <div style="font-size: 2.5rem; margin-bottom: 10px;">🖼️</div>
+          <p style="color: var(--color-text-secondary); font-family: var(--font-heading); font-weight: 600;">
+            Search above to browse curated Wikimedia &amp; Wikipedia images!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT VIEW -->
+    <section id="about-view" class="view-container">
+      <div class="about-hero-card">
+        <span class="about-badge">🌸 About MiniGoogle</span>
+        <h2 class="about-title">Little searches. Big discoveries.</h2>
+        <p class="about-desc">
+          MiniGoogle is a cozy, pastel-themed search companion powered by live open knowledge APIs
+          (Wikipedia, Wikimedia Commons, and DuckDuckGo Instant Answers) with voice search, procedural
+          Web Audio sound effects, and local search history.
+        </p>
+
+        <div class="about-features-grid">
+          <div class="feature-box">
+            <div class="feature-icon">🔍</div>
+            <h4>Live Knowledge Search</h4>
+            <p>Instant encyclopedia articles, summaries, and autocomplete suggestions.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">🖼️</div>
+            <h4>Pinterest-Style Images</h4>
+            <p>Masonry gallery pulling open-license media with a clean lightbox viewer.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">🎙️</div>
+            <h4>Voice &amp; Sound</h4>
+            <p>Web Speech API voice queries paired with gentle Web Audio synth chimes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Search History Drawer Modal -->
+  <div id="history-modal-backdrop" class="history-modal-backdrop" role="dialog" aria-modal="true" aria-label="Search History">
+    <div class="history-drawer">
+      <div class="history-drawer-header">
+        <h3 class="history-drawer-title">🕒 Search History</h3>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" id="history-clear-all-btn" class="btn-result-action">Clear All</button>
+          <button type="button" id="history-close-btn" class="action-icon-btn" aria-label="Close history">✕</button>
+        </div>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="lightbox-content">
+      <button type="button" id="lightbox-close-btn" class="lightbox-close-btn" aria-label="Close preview">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="Preview">
+      </div>
+      <div class="lightbox-details">
+        <h4 id="lightbox-title"></h4>
+        <a id="lightbox-source-link" href="#" target="_blank" rel="noopener noreferrer" class="kp-link">
+          Open Original Source ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <span>MiniGoogle 🌸 Made for curious minds • Press <code>/</code> anytime to search</span>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/facts.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/images.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
